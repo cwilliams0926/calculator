@@ -14,6 +14,26 @@ function divide(a, b) {
     return a / b;
 }
 
+function operate(firstNum, operator, secondNum) {
+    switch(operator) {
+        case "+":
+            add(firstNum, secondNum);
+            break;
+        case "-":
+            subtract(firstNum, secondNum);
+            break;
+        case "*":
+            multiply(firstNum, secondNum);
+            break;
+        case "/":
+            divide(firstNum, secondNum);
+            break;
+        default:
+            console.log("Invalid operator");
+    }
+}
+
 let firstNum;
 let operator;
 let secondNum;
+
