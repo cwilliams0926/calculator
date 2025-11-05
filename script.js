@@ -15,22 +15,25 @@ function divide(a, b) {
 }
 
 function operate(firstNum, operator, secondNum) {
+    let result;
+
     switch(operator) {
         case "+":
-            add(firstNum, secondNum);
+            result = add(firstNum, secondNum);
             break;
         case "-":
-            subtract(firstNum, secondNum);
+            result = subtract(firstNum, secondNum);
             break;
         case "*":
-            multiply(firstNum, secondNum);
+            result = multiply(firstNum, secondNum);
             break;
         case "/":
-            divide(firstNum, secondNum);
+            result = divide(firstNum, secondNum);
             break;
         default:
             console.log("Invalid operator");
     }
+    return result;
 }
 
 let firstNum;
