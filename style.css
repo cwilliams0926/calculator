@@ -8,8 +8,31 @@ body {
     margin: 0;
     font-family: "Roboto";
     display: flex;
+    background-color:darkslategrey;
+}
+
+button {
+    border: 0;
+    border-radius: 5px;
+    height: 48px;
+    width: 48px;
+    font-size: 16px;
+}
+
+.display {
+    display: flex;
+    background-color:darkgrey;
 }
 
 .calculator {
     display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 4px;
+}
+
+.row {
+    display: flex;
+    flex: 1;
+    gap: 4px;
 }
