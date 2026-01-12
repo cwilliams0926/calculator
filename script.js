@@ -40,3 +40,28 @@ let firstNum;
 let operator;
 let secondNum;
 
+let calcDisplay = document.querySelector(".display");
+
+const clearButton = document.querySelector("#clear-button");
+const deleteButton = document.querySelector("#del-button");
+const addButton = document.querySelector("#add-button");
+
+const sevenButton = document.querySelector("#seven-button");
+const eightButton = document.querySelector("#eight-button");
+const nineButton = document.querySelector("#nine-button");
+const subtractButton = document.querySelector("#subtract-button");
+
+const fourButton = document.querySelector("#four-button");
+const fiveButton = document.querySelector("#five-button");
+const sixButton = document.querySelector("#six-button");
+const multiplyButton = document.querySelector("#multiply-button");
+
+const oneButton = document.querySelector("#one-button");
+const twoButton = document.querySelector("#two-button");
+const threeButton = document.querySelector("#three-button");
+const divideButton = document.querySelector("#divide-button");
+
+const zeroButton = document.querySelector("#zero-button");
+const decimalButton = document.querySelector("#decimal-button");
+const equalButton = document.querySelector("#equal-button");
+
