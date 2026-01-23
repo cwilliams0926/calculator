@@ -136,6 +136,22 @@ nineButton.addEventListener("click", () => {
 });
 
 // Add event listener to clear button
-
 clearButton.addEventListener("click", () => 
     calcDisplay.textContent = "0");
+
+// Add event listeners for the operations
+addButton.addEventListener("click", () => {
+    calcDisplay.textContent += " + ";
+});
+
+subtractButton.addEventListener("click", () => {
+    calcDisplay.textContent += " - ";
+});
+
+multiplyButton.addEventListener("click", () => {
+    calcDisplay.textContent += " * "
+});
+
+divideButton.addEventListener("click", () => {
+    calcDisplay.textContent += " / "
+});
