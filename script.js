@@ -142,18 +142,22 @@ clearButton.addEventListener("click", () =>
 
 // Add event listeners for the operations
 addButton.addEventListener("click", () => {
+    pressEqualsButton();
     calcDisplay.textContent += " + ";
 });
 
 subtractButton.addEventListener("click", () => {
+    pressEqualsButton();
     calcDisplay.textContent += " - ";
 });
 
 multiplyButton.addEventListener("click", () => {
+    pressEqualsButton();
     calcDisplay.textContent += " * "
 });
 
 divideButton.addEventListener("click", () => {
+    pressEqualsButton();
     calcDisplay.textContent += " / "
 });
 
@@ -162,8 +166,10 @@ equalButton.addEventListener("click", pressEqualsButton);
 
 function pressEqualsButton() {
     const arr = calcDisplay.textContent.split(" ");
-    const firstNum = Number(arr[0]);
-    const operator = arr[1];
-    const secondNum = Number(arr[2]);
-    calcDisplay.textContent = operate(firstNum, operator, secondNum);
+    if(arr.length == 3) {
+        const firstNum = Number(arr[0]);
+        const operator = arr[1];
+        const secondNum = Number(arr[2]);
+        calcDisplay.textContent = operate(firstNum, operator, secondNum);
+    }
 }
