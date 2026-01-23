@@ -40,6 +40,7 @@ let firstNum;
 let operator;
 let secondNum;
 
+// Select each button
 let calcDisplay = document.querySelector(".display");
 
 const clearButton = document.querySelector("#clear-button");
@@ -65,6 +66,7 @@ const zeroButton = document.querySelector("#zero-button");
 const decimalButton = document.querySelector("#decimal-button");
 const equalButton = document.querySelector("#equal-button");
 
+// Add event listener to each number
 zeroButton.addEventListener("click", () => {
     if(calcDisplay.textContent != "0")
         calcDisplay.textContent += "0";
@@ -132,3 +134,8 @@ nineButton.addEventListener("click", () => {
     else
         calcDisplay.textContent += "9";
 });
+
+// Add event listener to clear button
+
+clearButton.addEventListener("click", () => 
+    calcDisplay.textContent = "0");
