@@ -143,22 +143,30 @@ clearButton.addEventListener("click", () =>
 // Add event listeners for the operations
 addButton.addEventListener("click", () => {
     pressEqualsButton();
-    calcDisplay.textContent += " + ";
+    if(calcDisplay.textContent != "ERROR") {
+        calcDisplay.textContent += " + ";
+    }
 });
 
 subtractButton.addEventListener("click", () => {
     pressEqualsButton();
-    calcDisplay.textContent += " - ";
+    if(calcDisplay.textContent != "ERROR") {
+        calcDisplay.textContent += " - ";
+    }
 });
 
 multiplyButton.addEventListener("click", () => {
     pressEqualsButton();
-    calcDisplay.textContent += " * "
+    if(calcDisplay.textContent != "ERROR") {
+        calcDisplay.textContent += " * ";
+    }
 });
 
 divideButton.addEventListener("click", () => {
     pressEqualsButton();
-    calcDisplay.textContent += " / "
+    if(calcDisplay.textContent != "ERROR") {
+        calcDisplay.textContent += " / ";
+    }
 });
 
 // Add equals button logic
