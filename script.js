@@ -11,7 +11,10 @@ function multiply(a, b) {
 }
 
 function divide(a, b) {
-    return a / b;
+    if(b != 0)
+        return a / b;
+    else
+        return "ERROR";
 }
 
 function operate(firstNum, operator, secondNum) {
@@ -35,10 +38,6 @@ function operate(firstNum, operator, secondNum) {
     }
     return result;
 }
-
-let firstNum;
-let operator;
-let secondNum;
 
 // Select each button
 let calcDisplay = document.querySelector(".display");
@@ -68,68 +67,70 @@ const equalButton = document.querySelector("#equal-button");
 
 // Add event listener to each number
 zeroButton.addEventListener("click", () => {
-    if(calcDisplay.textContent != "0")
+    if(calcDisplay.textContent == "ERROR")
+        calcDisplay.textContent = "0";
+    else
         calcDisplay.textContent += "0";
 });
 
 oneButton.addEventListener("click", () => {
-    if(calcDisplay.textContent == "0") 
+    if(calcDisplay.textContent == "0" || calcDisplay.textContent == "ERROR") 
         calcDisplay.textContent = "1";
     else
         calcDisplay.textContent += "1";
 });
 
 twoButton.addEventListener("click", () => {
-    if(calcDisplay.textContent == "0")
+    if(calcDisplay.textContent == "0" || calcDisplay.textContent == "ERROR")
         calcDisplay.textContent = "2";
     else
         calcDisplay.textContent += "2";
 });
 
 threeButton.addEventListener("click", () => {
-    if(calcDisplay.textContent == "0")
+    if(calcDisplay.textContent == "0" || calcDisplay.textContent == "ERROR")
         calcDisplay.textContent = "3";
     else
         calcDisplay.textContent += "3";
 });
 
 fourButton.addEventListener("click", () => {
-    if(calcDisplay.textContent == "0")
+    if(calcDisplay.textContent == "0" || calcDisplay.textContent == "ERROR")
         calcDisplay.textContent = "4";
     else
         calcDisplay.textContent += "4";
 });
 
 fiveButton.addEventListener("click", () => {
-    if(calcDisplay.textContent == "0")
+    if(calcDisplay.textContent == "0" || calcDisplay.textContent == "ERROR")
         calcDisplay.textContent = "5";
     else
         calcDisplay.textContent += "5";
 });
 
 sixButton.addEventListener("click", () => {
-    if(calcDisplay.textContent == "0")
+    if(calcDisplay.textContent == "0" || calcDisplay.textContent == "ERROR")
         calcDisplay.textContent = "6";
     else
         calcDisplay.textContent += "6";
 });
 
 sevenButton.addEventListener("click", () => {
-    if(calcDisplay.textContent == "0")
+    if(calcDisplay.textContent == "0" || calcDisplay.textContent == "ERROR")
         calcDisplay.textContent = "7";
     else
         calcDisplay.textContent += "7";
 });
 
 eightButton.addEventListener("click", () => {
-    if(calcDisplay.textContent == "0")
+    if(calcDisplay.textContent == "0" || calcDisplay.textContent == "ERROR")
         calcDisplay.textContent = "8";
     else
         calcDisplay.textContent += "8";
 });
 
 nineButton.addEventListener("click", () => {
-    if(calcDisplay.textContent == "0")
+    if(calcDisplay.textContent == "0" || calcDisplay.textContent == "ERROR")
         calcDisplay.textContent = "9";
     else
         calcDisplay.textContent += "9";
@@ -155,3 +156,14 @@ multiplyButton.addEventListener("click", () => {
 divideButton.addEventListener("click", () => {
     calcDisplay.textContent += " / "
 });
+
+// Add equals button logic
+equalButton.addEventListener("click", pressEqualsButton);
+
+function pressEqualsButton() {
+    const arr = calcDisplay.textContent.split(" ");
+    const firstNum = Number(arr[0]);
+    const operator = arr[1];
+    const secondNum = Number(arr[2]);
+    calcDisplay.textContent = operate(firstNum, operator, secondNum);
+}
