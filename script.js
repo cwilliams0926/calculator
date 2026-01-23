@@ -65,3 +65,70 @@ const zeroButton = document.querySelector("#zero-button");
 const decimalButton = document.querySelector("#decimal-button");
 const equalButton = document.querySelector("#equal-button");
 
+zeroButton.addEventListener("click", () => {
+    if(calcDisplay.textContent != "0")
+        calcDisplay.textContent += "0";
+});
+
+oneButton.addEventListener("click", () => {
+    if(calcDisplay.textContent == "0") 
+        calcDisplay.textContent = "1";
+    else
+        calcDisplay.textContent += "1";
+});
+
+twoButton.addEventListener("click", () => {
+    if(calcDisplay.textContent == "0")
+        calcDisplay.textContent = "2";
+    else
+        calcDisplay.textContent += "2";
+});
+
+threeButton.addEventListener("click", () => {
+    if(calcDisplay.textContent == "0")
+        calcDisplay.textContent = "3";
+    else
+        calcDisplay.textContent += "3";
+});
+
+fourButton.addEventListener("click", () => {
+    if(calcDisplay.textContent == "0")
+        calcDisplay.textContent = "4";
+    else
+        calcDisplay.textContent += "4";
+});
+
+fiveButton.addEventListener("click", () => {
+    if(calcDisplay.textContent == "0")
+        calcDisplay.textContent = "5";
+    else
+        calcDisplay.textContent += "5";
+});
+
+sixButton.addEventListener("click", () => {
+    if(calcDisplay.textContent == "0")
+        calcDisplay.textContent = "6";
+    else
+        calcDisplay.textContent += "6";
+});
+
+sevenButton.addEventListener("click", () => {
+    if(calcDisplay.textContent == "0")
+        calcDisplay.textContent = "7";
+    else
+        calcDisplay.textContent += "7";
+});
+
+eightButton.addEventListener("click", () => {
+    if(calcDisplay.textContent == "0")
+        calcDisplay.textContent = "8";
+    else
+        calcDisplay.textContent += "8";
+});
+
+nineButton.addEventListener("click", () => {
+    if(calcDisplay.textContent == "0")
+        calcDisplay.textContent = "9";
+    else
+        calcDisplay.textContent += "9";
+});
