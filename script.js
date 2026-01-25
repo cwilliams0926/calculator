@@ -142,7 +142,7 @@ clearButton.addEventListener("click", () =>
 
 // Add event listeners for the operations
 addButton.addEventListener("click", () => {
-    pressEqualsButton();
+    pressEqualsButton(); // Prevents you from entering "3 + 2 / 1" etc.
     if(calcDisplay.textContent != "ERROR") {
         calcDisplay.textContent += " + ";
     }
@@ -174,6 +174,9 @@ equalButton.addEventListener("click", pressEqualsButton);
 
 function pressEqualsButton() {
     const arr = calcDisplay.textContent.split(" ");
+
+    // If the array is less than three, that means it's an
+    // incomplete operation, such as "2 +" or just "3"
     if(arr.length == 3) {
         const firstNum = Number(arr[0]);
         const operator = arr[1];
@@ -181,3 +184,23 @@ function pressEqualsButton() {
         calcDisplay.textContent = operate(firstNum, operator, secondNum);
     }
 }
+
+deleteButton.addEventListener("click", () => {
+    const arr = calcDisplay.textContent.split("");
+
+    // If arr is 1 element, its a single digit number, so clear
+    if(arr.length == 1) {
+        calcDisplay.textContent = "0";
+    }
+
+    // If arr's final element is a space, that means it's of
+    // the form "9 + " or "3 * " etc, so remove last 3 elements
+    else if(arr.at(-1) == " ") {
+        calcDisplay.textContent = arr.slice(0, -3).join("");
+    }
+    
+    // Else, it's just a number, so remove the last element
+    else {
+        calcDisplay.textContent = arr.slice(0, -1).join("");
+    }
+});
