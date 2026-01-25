@@ -14,7 +14,7 @@ body {
 }
 
 button {
-    background-color: antiquewhite;
+    background-color: rgb(235, 205, 167);
     border: 1px solid black;
     border-radius: 4px;
     height: 48px;
@@ -36,10 +36,15 @@ button {
 }
 
 .calculator {
+    box-sizing: content-box;
     display: flex;
     flex-wrap: wrap;
     width: 204px;
     gap: 4px;
+    padding: 8px;
+    border: solid 1px black;
+    border-radius: 4px;
+    background-color: tan;
 }
 
 #clear-button {
