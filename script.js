@@ -186,6 +186,10 @@ function pressEqualsButton() {
 }
 
 deleteButton.addEventListener("click", () => {
+
+    if(calcDisplay.textContent == "ERROR") 
+        calcDisplay.textContent = "0";
+
     const arr = calcDisplay.textContent.split("");
 
     // If arr is 1 element, its a single digit number, so clear
@@ -198,9 +202,33 @@ deleteButton.addEventListener("click", () => {
     else if(arr.at(-1) == " ") {
         calcDisplay.textContent = arr.slice(0, -3).join("");
     }
-    
+
     // Else, it's just a number, so remove the last element
     else {
         calcDisplay.textContent = arr.slice(0, -1).join("");
+    }
+});
+
+decimalButton.addEventListener("click", () => {
+    const arr = calcDisplay.textContent.trim().split(" ");
+    if(calcDisplay.textContent != "ERROR") {
+
+        // If only first number exists and it doesn't already
+        // have a decimal
+        if(arr.length == 1 && !arr[0].includes(".")) {
+            calcDisplay.textContent += ".";
+        }
+
+        // If there's a second number and it doesn't already
+        // have a decimal
+        else if(arr.length == 3 && !arr[2].includes(".")) {
+            calcDisplay.textContent += ".";
+        }
+
+        // If string is at the operator part, and decimal
+        // button is pressed, it should add a zero
+        else if(arr.length == 2) {
+            calcDisplay.textContent += "0.";
+        }
     }
 });
