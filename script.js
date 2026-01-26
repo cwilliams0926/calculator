@@ -39,6 +39,8 @@ function operate(firstNum, operator, secondNum) {
     return result;
 }
 
+const MAX_LENGTH = 15;
+
 // Select each button
 let calcDisplay = document.querySelector(".display");
 
@@ -69,70 +71,70 @@ const equalButton = document.querySelector("#equal-button");
 zeroButton.addEventListener("click", () => {
     if(calcDisplay.textContent == "ERROR")
         calcDisplay.textContent = "0";
-    else
+    else if(calcDisplay.textContent.length < MAX_LENGTH)
         calcDisplay.textContent += "0";
 });
 
 oneButton.addEventListener("click", () => {
     if(calcDisplay.textContent == "0" || calcDisplay.textContent == "ERROR") 
         calcDisplay.textContent = "1";
-    else
+    else if(calcDisplay.textContent.length < MAX_LENGTH)
         calcDisplay.textContent += "1";
 });
 
 twoButton.addEventListener("click", () => {
     if(calcDisplay.textContent == "0" || calcDisplay.textContent == "ERROR")
         calcDisplay.textContent = "2";
-    else
+    else if(calcDisplay.textContent.length < MAX_LENGTH)
         calcDisplay.textContent += "2";
 });
 
 threeButton.addEventListener("click", () => {
     if(calcDisplay.textContent == "0" || calcDisplay.textContent == "ERROR")
         calcDisplay.textContent = "3";
-    else
+    else if(calcDisplay.textContent.length < MAX_LENGTH)
         calcDisplay.textContent += "3";
 });
 
 fourButton.addEventListener("click", () => {
     if(calcDisplay.textContent == "0" || calcDisplay.textContent == "ERROR")
         calcDisplay.textContent = "4";
-    else
+    else if(calcDisplay.textContent.length < MAX_LENGTH)
         calcDisplay.textContent += "4";
 });
 
 fiveButton.addEventListener("click", () => {
     if(calcDisplay.textContent == "0" || calcDisplay.textContent == "ERROR")
         calcDisplay.textContent = "5";
-    else
+    else if(calcDisplay.textContent.length < MAX_LENGTH)
         calcDisplay.textContent += "5";
 });
 
 sixButton.addEventListener("click", () => {
     if(calcDisplay.textContent == "0" || calcDisplay.textContent == "ERROR")
         calcDisplay.textContent = "6";
-    else
+    else if(calcDisplay.textContent.length < MAX_LENGTH)
         calcDisplay.textContent += "6";
 });
 
 sevenButton.addEventListener("click", () => {
     if(calcDisplay.textContent == "0" || calcDisplay.textContent == "ERROR")
         calcDisplay.textContent = "7";
-    else
+    else if(calcDisplay.textContent.length < MAX_LENGTH)
         calcDisplay.textContent += "7";
 });
 
 eightButton.addEventListener("click", () => {
     if(calcDisplay.textContent == "0" || calcDisplay.textContent == "ERROR")
         calcDisplay.textContent = "8";
-    else
+    else if(calcDisplay.textContent.length < MAX_LENGTH)
         calcDisplay.textContent += "8";
 });
 
 nineButton.addEventListener("click", () => {
     if(calcDisplay.textContent == "0" || calcDisplay.textContent == "ERROR")
         calcDisplay.textContent = "9";
-    else
+    else if(calcDisplay.textContent.length < MAX_LENGTH)
         calcDisplay.textContent += "9";
 });
 
@@ -143,28 +145,28 @@ clearButton.addEventListener("click", () =>
 // Add event listeners for the operations
 addButton.addEventListener("click", () => {
     pressEqualsButton(); // Prevents you from entering "3 + 2 / 1" etc.
-    if(calcDisplay.textContent != "ERROR") {
+    if(calcDisplay.textContent != "ERROR" && calcDisplay.textContent.length < MAX_LENGTH - 2) {
         calcDisplay.textContent += " + ";
     }
 });
 
 subtractButton.addEventListener("click", () => {
     pressEqualsButton();
-    if(calcDisplay.textContent != "ERROR") {
+    if(calcDisplay.textContent != "ERROR" && calcDisplay.textContent.length < MAX_LENGTH - 2) {
         calcDisplay.textContent += " - ";
     }
 });
 
 multiplyButton.addEventListener("click", () => {
     pressEqualsButton();
-    if(calcDisplay.textContent != "ERROR") {
+    if(calcDisplay.textContent != "ERROR" && calcDisplay.textContent.length < MAX_LENGTH - 2) {
         calcDisplay.textContent += " * ";
     }
 });
 
 divideButton.addEventListener("click", () => {
     pressEqualsButton();
-    if(calcDisplay.textContent != "ERROR") {
+    if(calcDisplay.textContent != "ERROR" && calcDisplay.textContent.length < MAX_LENGTH - 2) {
         calcDisplay.textContent += " / ";
     }
 });
